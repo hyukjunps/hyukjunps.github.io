@@ -1,7 +1,7 @@
 /* O.Poong 3.0 dashboard, exam timetable and calculator. */
 
 const OPOONG_GRADE_KEY = "opoong_grade_v1";
-const OPOONG_RELEASE_KEY = "opoong_release_seen_3_0";
+const OPOONG_RELEASE_KEY = "opoong_release_seen_3_0_ranking";
 const EXAM_PERIODS = ["09:10–10:00", "10:10–11:00", "11:10–12:00"];
 // 풍산고등학교 2026학년도 2학기 기말고사 시간표.
 const EXAM_DAYS = [
@@ -116,7 +116,7 @@ function renderOpoongExamPreview() {
     items.length ? `<li><b>${index + 1}교시</b> ${items.map(item => item.split(" (")[0]).join(" · ")}</li>` : ""
   ).join("")}</ul>`;
   const label = grade === "3" ? "1·2학년 시험 시간표 보기" : grade ? "전체 시험 시간표 보기" : "학년 선택하고 시간표 보기";
-  $("#homeTTBody").innerHTML = `${summary}<a class="examPreviewLink" href="/?page=exam" onclick="event.preventDefault();go('exam')">${label} ›</a>`;
+  $("#homeTTBody").innerHTML = `${summary}<a class="examPreviewLink" href="/?page=exam" onclick="event.preventDefault();go('exam')">${label}</a>`;
   return true;
 }
 
