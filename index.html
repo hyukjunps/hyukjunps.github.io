@@ -10,7 +10,7 @@
 <meta name="description" content="오풍(O.Poong)은 안동 풍산고등학교 생활 정보를 한 화면에서 확인하는 학생용 웹 서비스입니다. 급식, 학사일정, 시간표, 날씨 등 학교생활 정보를 빠르게 확인하세요." />
 <meta name="keywords" content="오풍, O.Poong, 풍산고, 풍산고등학교, 급식, 학사일정, 시간표, 날씨" />
 <meta name="robots" content="index,follow,max-image-preview:large" />
-<meta name="theme-color" content="#1e40af" />
+<meta name="theme-color" content="#f2f5fa" />
 
 <meta property="og:site_name" content="오풍(O.Poong)" />
 <meta property="og:title" content="오풍(O.Poong) | 풍산고 생활, 한 화면에서" />
@@ -2426,31 +2426,6 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--pri)}
 }
 
 
-/* O.Poong 2.0: one-time introduction and user-initiated sharing. */
-.releaseBack[hidden]{display:none!important}
-.releaseBack{position:fixed;inset:0;z-index:260;display:grid;place-items:center;padding:20px;background:rgba(15,23,42,.48)}
-.releaseCard{width:min(620px,100%);max-height:calc(100dvh - 40px);overflow:auto;border:1px solid var(--line);border-radius:24px;background:var(--card);color:var(--text);box-shadow:0 24px 80px rgba(0,0,0,.2);padding:28px;position:relative}
-.releaseBadge{display:inline-block;padding:6px 10px;border-radius:8px;color:var(--pri);background:color-mix(in srgb,var(--pri) 8%,var(--card));font-size:11px;font-weight:600;letter-spacing:.6px}
-.releaseClose{position:absolute;right:18px;top:18px;width:36px;height:36px;min-height:36px;padding:0;font-size:20px}
-.releaseCard h2{margin:16px 0 10px;font-size:30px;font-weight:650;letter-spacing:-1px;line-height:1.3}
-.releaseLead{margin:0 0 22px;color:var(--muted);font-size:14px;line-height:1.7}
-.releaseFeatures{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0;padding:0;list-style:none}
-.releaseFeatures li{padding:14px;border-radius:12px;background:var(--card2);border:1px solid var(--line)}
-.releaseFeatures b{display:block;margin-bottom:5px;font-size:13px;font-weight:600}
-.releaseFeatures span{display:block;color:var(--muted);font-size:12px;line-height:1.6}
-.releaseFeatures .releaseAccent{border-color:color-mix(in srgb,var(--pri) 20%,var(--line))}
-.releaseActions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:22px}
-.releaseActions .btn{min-height:46px}
-.releaseNote{margin:12px 0 0;color:var(--muted);font-size:11px;line-height:1.6;text-align:center}
-.releaseShareStatus{min-height:18px;margin:8px 0 0;color:var(--pri);font-size:12px;text-align:center}
-.shareFallback[hidden]{display:none!important}
-.shareFallback{display:grid;gap:8px;margin-top:12px;font-size:12px;color:var(--muted)}
-.shareFallback input{width:100%;min-width:0}
-.siteShareToast[hidden]{display:none!important}
-.siteShareToast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:270;max-width:calc(100vw - 32px);padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);box-shadow:var(--shadow);font-size:13px;line-height:1.6}
-@media(max-width:520px){.releaseBack{padding:12px}.releaseCard{padding:22px 18px;max-height:calc(100dvh - 24px);border-radius:20px}.releaseCard h2{font-size:25px}.releaseFeatures{gap:8px}.releaseFeatures li{padding:12px}.releaseActions{grid-template-columns:1fr}.releaseLead{font-size:13px;margin-bottom:16px}}
-
-
 /* O.Poong Game link — matches existing navigation, with a gentle purple accent. */
 .navBtn.opoongGameNav{
   border-color:color-mix(in srgb,#9358e7 38%,var(--line));
@@ -2547,12 +2522,11 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--pri)}
 .topStatusGrid,.topStatusGrid.hasNowBar{grid-template-columns:minmax(0,1fr)!important}
 .thumbNav{display:none}.thumbMenu{color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:26px 26px 0 0;width:min(100%,600px);max-width:100%;max-height:82dvh;margin:auto auto 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));overflow:auto;overscroll-behavior:contain}
 .thumbMenu::backdrop{background:rgba(10,20,40,.42);backdrop-filter:blur(3px)}
-.thumbMenuHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.thumbMenuHead span{color:var(--muted);font-size:12px}.thumbMenuHead h2{margin:4px 0 0;font-size:22px}.thumbMenuHead button,.adRemovalBanner button{border:0;background:transparent;color:inherit;min-width:44px;min-height:44px;font-size:25px;cursor:pointer}
+.thumbMenuHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.thumbMenuHead span{color:var(--muted);font-size:12px}.thumbMenuHead h2{margin:4px 0 0;font-size:22px}.thumbMenuHead button{border:0;background:transparent;color:inherit;min-width:44px;min-height:44px;font-size:25px;cursor:pointer}
 .thumbMenuGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .thumbMenuGrid .navBtn{height:auto!important;min-height:84px!important;padding:12px!important;white-space:normal!important;justify-content:flex-start!important;text-align:left!important;border:1px solid var(--line);background:var(--card2);border-radius:16px!important}
 .thumbMenuGrid .navBtn .left{flex-direction:row!important;gap:10px!important}.thumbMenuGrid .navBtn .title{display:block!important;font-size:13px!important;text-align:left!important;line-height:1.4}.thumbMenuGrid .navBtn br,.thumbMenuGrid .navBtn .hint,.thumbMenuGrid .navBtn>span:last-child{display:none!important}.thumbMenuGrid .navBtn .icon{flex-shrink:0}
 .thumbSettings{width:100%;min-height:48px;margin-top:14px;border:1px solid var(--line);border-radius:14px;background:var(--card2);color:var(--text);font:inherit;cursor:pointer}
-.adRemovalBanner[hidden]{display:none!important}.adRemovalBanner{position:fixed;z-index:1600;bottom:22px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;width:min(420px,calc(100% - 28px));padding:8px 8px 8px 16px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--text);box-shadow:0 6px 30px #0002;font-size:13px;line-height:1.5}.adRemovalCheck{display:grid;place-items:center;width:26px;height:26px;flex-shrink:0;border-radius:50%;background:#e3f5ed;color:#18734b}.adRemovalBanner>span:nth-child(2){flex:1}.adRemovalSub{display:block;color:var(--muted);font-size:11px}
 #view-home .homeDashboardWidgets .widget[data-home-widget="weather"]{max-height:100px!important;align-self:start}
 #homeVideoButton{margin-top:12px}
 #homeVideoButton[hidden]{display:none!important}
@@ -2569,7 +2543,6 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--pri)}
  .thumbNav{position:fixed;z-index:1500;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:7px 8px calc(7px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);box-shadow:0 -4px 24px #00000008}
  .thumbTab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:56px;border:0;border-radius:14px;background:transparent;color:var(--muted);font:inherit;font-size:11px;font-weight:650;cursor:pointer;touch-action:manipulation}.thumbTab>span{font-size:23px;line-height:1.1}.thumbTab[data-active="1"],.thumbTab[aria-expanded="true"]{color:var(--pri);background:color-mix(in srgb,var(--pri) 10%,transparent)}
  .thumbTab:focus-visible,.thumbMenu button:focus-visible{outline:3px solid var(--pri);outline-offset:-3px}
- .adRemovalBanner{bottom:calc(86px + env(safe-area-inset-bottom))}
  #view-home .homeDashboardWidgets{height:auto!important;max-height:none!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:auto!important;overflow:visible!important}
  #view-home .homeDashboardWidgets .widget{height:auto!important;min-height:120px!important}
  #view-home .homeDashboardWidgets .widget[data-home-widget="meal"]{grid-column:1 / -1!important;grid-row:1!important}
@@ -2583,6 +2556,8 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--pri)}
  .heroActions{display:none!important}
 }
 </style>
+<link rel="stylesheet" href="./opoong-v3.css">
+<script src="./opoong-v3.js" defer></script>
 </head>
 
 <body class="setup-pending home-view">
@@ -2590,7 +2565,7 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--pri)}
 <div id="firstStartBack" class="firstStartBack" aria-label="O.Poong 시작 화면">
   <section class="firstStartCard">
     <div class="firstStartTopLogo">
-      <img class="firstStartLogoImg" src="./android-launchericon-512-512.png" data-logo-fallbacks="./logo.png|./O.poong.png|./O.Poong.png|./opoong.png" alt="오풍 O.Poong 로고" onerror="opoongLogoFallback(this)">
+      <img class="firstStartLogoImg" src="./android/launchericon-512-512.png" data-logo-fallbacks="./logo.png|./O.poong.png|./O.Poong.png|./opoong.png" alt="오풍 O.Poong 로고" onerror="opoongLogoFallback(this)">
       <div class="firstStartLogoFallback">O.P</div>
     </div>
 
@@ -2618,15 +2593,15 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--pri)}
   <header class="topbar" aria-label="상단 메뉴">
     <div class="brand">
       <div class="logoWrap" aria-label="오풍 O.Poong 홈 로고">
-        <img class="logo" src="./android-launchericon-512-512.png" data-logo-fallbacks="./logo.png|./O.poong.png|./O.Poong.png|./opoong.png" alt="O.Poong 로고" onerror="opoongLogoFallback(this)">
+        <img class="logo" src="./android/launchericon-512-512.png" data-logo-fallbacks="./logo.png|./O.poong.png|./O.Poong.png|./opoong.png" alt="O.Poong 로고" onerror="opoongLogoFallback(this)">
       </div>
       <div class="brandText">
         <b>O.Poong</b>
-        <span>오풍 · 풍산고 생활, 한 화면에서.</span>
+        <span>풍산고 생활 포털</span>
       </div>
     </div>
     <div class="actions">
-      <a class="btn errorReportBtn" href="https://docs.google.com/forms/d/e/1FAIpQLSdhPHvtVg18vATZeCusUeahFpFTSpu_NV5qUoEf2qwpBh-Hhg/viewform?usp=header" target="_blank" rel="noopener noreferrer" aria-label="오류 신고 (새 탭에서 열기)">오류 신고</a>
+      <a class="btn ghost errorReportBtn" href="https://docs.google.com/forms/d/e/1FAIpQLSdhPHvtVg18vATZeCusUeahFpFTSpu_NV5qUoEf2qwpBh-Hhg/viewform?usp=header" target="_blank" rel="noopener noreferrer" aria-label="오류 신고 (새 탭에서 열기)">오류 신고</a>
       <button id="globalSearchButton" class="btn ghost topSearchBtn" type="button" onclick="openGlobalSearch()" aria-label="통합 검색"><span aria-hidden="true">⌕</span><span class="topSearchLabel">검색</span></button>
       <div id="userBadge" class="userBadge">사용자</div>
       <button id="btnInstallTop" class="btn ok" type="button">앱 설치</button>
@@ -2662,7 +2637,9 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--pri)}
         <a class="navBtn" data-view="home" href="/" onclick="event.preventDefault(); go('home')"><span class="left"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-7h6v7"/></svg></span><span><span class="title">홈</span><br><span class="hint">대시보드</span></span></span><span>›</span></a>
         <a class="navBtn" data-view="meal" href="/?page=meal" onclick="event.preventDefault(); go('meal'); loadDefaultMeal();"><span class="left"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v6a3 3 0 0 0 6 0V3M7 3v18M20 21V3c-4 1-5 5-5 9h5"/></svg></span><span><span class="title">급식</span><br><span class="hint">일별/월별</span></span></span><span>›</span></a>
         <a class="navBtn" data-view="schedule" href="/?page=schedule" onclick="event.preventDefault(); go('schedule'); scheduleLoadMonth();"><span class="left"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18m-13 4h2m4 0h2"/></svg></span><span><span class="title">학사일정</span><br><span class="hint">월별 달력</span></span></span><span>›</span></a>
-        <a class="navBtn" data-view="timetable" href="/?page=timetable" onclick="event.preventDefault(); go('timetable'); ttRenderTable();"><span class="left"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 9v12m-6-6h18"/></svg></span><span><span class="title">시간표</span><br><span class="hint">로컬 저장</span></span></span><span>›</span></a>
+        <a class="navBtn" data-view="timetable" href="/?page=timetable" onclick="event.preventDefault(); go('timetable');"><span class="left"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 9v12m-6-6h18"/></svg></span><span><span class="title">시간표</span><br><span class="hint">로컬 저장</span></span></span><span>›</span></a>
+        <a class="navBtn" data-view="neis" href="/?page=neis" onclick="event.preventDefault(); go('neis')"><span class="left"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14M5 10h9M5 15h5m7-3-5 8m8-8-5 8m-4-5h10m-11 3h10"/></svg></span><span class="title">나이스 글자수 계산기</span></span><span aria-hidden="true">›</span></a>
+        <a class="navBtn" data-view="festival" href="/?page=festival" onclick="event.preventDefault(); go('festival')"><span class="left"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V4m0 1c5-5 8 4 16 0v10c-8 4-11-5-16 0"/></svg></span><span class="title">봉황제</span></span><span aria-hidden="true">›</span></a>
         <a class="navBtn goHomeNav" data-view="gohome" href="/?page=gohome" onclick="event.preventDefault(); go('gohome')"><span class="left"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 21H4V3h6m5 4 5 5-5 5m-7-5h12"/></svg></span><span><span class="title">집가고 싶어요</span><br><span class="hint">이 기기에 누적</span></span></span><span class="goHomeNavCount" id="goHomeNavCount">0</span></a>
         <button class="navBtn evalPlanNav" data-view="evaluation" type="button" onclick="go('evaluation')"><span class="left"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6zM15 3v5h4M9 12h7m-7 4h7"/></svg></span><span><span class="title">교수·학습 및 평가계획</span><br><span class="hint">2026년 2학기 · 학년별</span></span></span><span>›</span></button>
         <a class="navBtn" data-view="onway" href="/?page=onway" onclick="event.preventDefault(); go('onway')"><span class="left"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM9 7h6m-6 5h6m-6 5h3"/></svg></span><span><span class="title">온웨이에듀</span><br><span class="hint">외부 링크</span></span></span><span>›</span></a>
@@ -2678,15 +2655,24 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--pri)}
       <section class="section view active" id="view-home">
         <div class="homeDashboard">
           <div class="homeDashboardHero">
-            <span class="kicker">O.Poong Portal</span>
-            <h2 id="personalHeroLine" class="homeDashboardTitle">오늘도 O.Poong에서 필요한 정보를 확인해보세요.</h2>
-            <p id="personalHeroWeatherLine" class="homeDashboardMessage">오늘 급식과 시간표, 필요한 학교 소식을 한눈에 확인하세요.</p>
+            <span class="kicker">풍산고등학교</span>
+            <h2 id="personalHeroLine" class="homeDashboardTitle">오늘의 학교생활</h2>
+            <p id="personalHeroWeatherLine" class="homeDashboardMessage">급식, 시간표, 학사일정을 확인해요.</p>
             <div class="heroActions">
               <button class="bigBtn" type="button" onclick="go('meal'); loadDefaultMeal();">급식 보기</button>
               <button class="btn ghost" type="button" onclick="go('timetable'); ttRenderTable();">시간표 열기</button>
-              <button class="btn ghost" type="button" onclick="go('schedule'); scheduleLoadMonth();">학사일정 보기</button>
+              <button class="btn ghost" type="button" onclick="go('neis')">글자수 계산기</button>
             </div>
             <button class="btn primary" id="homeVideoButton" type="button" aria-haspopup="dialog" aria-controls="homeVideoDialog" hidden>▶ 영상 재생</button>
+          </div>
+
+          <div class="homeV3Shortcuts">
+            <button class="homeV3Shortcut examShortcut" id="homeExamShortcut" type="button" onclick="go('exam')" hidden>
+              <span class="v3Icon" aria-hidden="true">▦</span><span><strong>기말고사 시간표</strong><small>12. 7. ~ 12. 10. · 학년별 확인</small></span><span aria-hidden="true">›</span>
+            </button>
+            <button class="homeV3Shortcut updateShortcut" type="button" onclick="openReleaseIntro(true)">
+              <span class="v3Icon" aria-hidden="true">✦</span><span><strong>신기능이 출시되었어요!</strong><small>O.Poong 3.0 업데이트</small></span><span aria-hidden="true">›</span>
+            </button>
           </div>
 
           <aside class="homeDashboardWidgets" aria-label="오늘의 위젯">
@@ -2699,7 +2685,7 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--pri)}
               <div class="widgetBody" id="homeSchBody"><div class="muted">불러오는 중…</div></div>
             </div>
             <div class="widget" data-home-widget="timetable">
-              <div class="widgetHead"><b>오늘의 시간표</b><span class="pill" id="homeTTDay">-</span></div>
+              <div class="widgetHead"><b id="homeTTTitle">오늘의 시간표</b><span class="pill" id="homeTTDay">-</span></div>
               <div class="widgetBody" id="homeTTBody"><div class="muted">시간표를 입력하면 표시됩니다.</div></div>
             </div>
             <div class="widget" data-home-widget="weather">
@@ -2812,24 +2798,95 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--pri)}
       </section>
 
       <section class="section view" id="view-timetable">
-        <div class="sectionHeader">
-          <div>
-            <h2>시간표</h2>
-            <p>요일별 시간표를 입력하면 이 기기의 브라우저에 자동 저장됩니다.</p>
+        <div class="sectionHeader"><div><h2>시간표</h2></div></div>
+        <div class="v3Segment" role="group" aria-label="시간표 종류">
+          <button type="button" id="regularTimetableButton" aria-controls="regularTimetable" aria-pressed="true">수업 시간표</button>
+          <button type="button" id="examTimetableButton" aria-controls="examTimetable" aria-pressed="false">시험 시간표</button>
+        </div>
+        <div id="regularTimetable">
+          <div class="controls">
+            <label for="ttPeriods">교시 수</label>
+            <input type="number" id="ttPeriods" min="1" max="12" aria-label="교시 수">
+            <button class="smallbtn primary" type="button" onclick="ttRenderTable()">적용</button>
+            <button class="smallbtn ghost" type="button" onclick="ttReset()">초기화</button>
           </div>
+          <div id="ttTableWrap" class="ttWrap"></div>
         </div>
-        <div class="controls">
-          <span style="font-weight:1000">교시 수</span>
-          <input type="number" id="ttPeriods" min="1" max="12" value="8" aria-label="교시 수" />
-          <button class="smallbtn primary" type="button" onclick="ttRenderTable()">적용</button>
-          <button class="smallbtn ghost" type="button" onclick="ttReset()">초기화</button>
-        </div>
-        <div class="notice ok">입력 내용은 브라우저에만 저장됩니다.</div>
-        <div id="ttTableWrap" class="ttWrap"></div>
+        <section id="examTimetable" aria-labelledby="examTimetableTitle" hidden>
+          <div class="examHeader">
+            <div>
+              <p class="v3Eyebrow">2026학년도 2학기</p>
+              <h3 id="examTimetableTitle">기말고사 시간표</h3>
+              <p id="examDateRange">12월 7일(월) ~ 12월 10일(목)</p>
+            </div>
+            <div class="examGradeField">
+              <label for="examGrade">학년 선택</label>
+              <select id="examGrade" class="v3Select">
+                <option value="">학년을 선택하세요</option>
+                <option value="1">1학년</option><option value="2">2학년</option><option value="3">3학년</option>
+              </select>
+            </div>
+          </div>
+          <div id="examGrid" aria-live="polite"></div>
+          <p class="v3FinePrint">출처 · 풍산고등학교 2026학년도 2학기 기말고사 시간표. 선택한 학년은 이 기기에 저장돼요.</p>
+        </section>
       </section>
 
+      <section class="section view" id="view-neis" aria-labelledby="neisTitle">
+        <div class="sectionHeader"><div>
+          <h2 id="neisTitle">나이스 글자수 계산기 2.0</h2>
+          <p>텍스트를 입력하면 글자 수와 바이트가 바로 계산돼요.</p>
+        </div></div>
+        <div class="neisGrid">
+          <div class="neisEditor">
+            <label for="neisText">계산할 텍스트</label>
+            <textarea id="neisText" rows="9" placeholder="계산할 내용을 입력하거나 붙여넣으세요." spellcheck="false"></textarea>
+            <div class="neisEditorActions">
+              <button class="smallbtn ghost" id="neisClear" type="button" disabled>지우기</button>
+              <button class="smallbtn primary" id="neisCopy" type="button" disabled>텍스트 복사</button>
+              <span id="neisActionStatus" role="status"></span>
+            </div>
+          </div>
+          <div class="neisResults" id="neisResults" data-level="ok">
+            <div class="neisByteDisplay">
+              <label for="neisCategory">나이스 입력 항목</label>
+              <select class="v3Select" id="neisCategory">
+                <option value="autonomous" data-limit="1500">자율활동</option>
+                <option value="club" data-limit="1500">동아리활동</option>
+                <option value="career" data-limit="1500">진로활동</option>
+                <option value="subject" data-limit="1500" selected>교과세특</option>
+                <option value="behavior" data-limit="900">개인별세특(행특)</option>
+              </select>
+              <div class="neisByteTotal"><strong id="neisBytes">0</strong><span id="neisLimit">/ 1,500 B</span></div>
+              <div class="neisMeter" id="neisMeter" role="progressbar" aria-label="기준 바이트 사용량" aria-valuemin="0" aria-valuemax="1500" aria-valuenow="0"><span></span></div>
+              <p id="neisRemaining" role="status">1,500바이트 남았어요</p>
+            </div>
+            <dl class="neisCharStats">
+              <div><dt>공백 포함</dt><dd id="neisWithSpaces">0자</dd></div>
+              <div><dt>공백 제외</dt><dd id="neisWithoutSpaces">0자</dd></div>
+            </dl>
+          </div>
+        </div>
+        <p class="v3FinePrint">한글 3B · 영문·숫자·띄어쓰기 1B · 줄바꿈 2B. 항목별 기준과 기호 계산은 원본 계산기를 따릅니다.</p>
+        <p class="neisDisclaimer">O.Poong은 무료 서비스예요. 사용 중 발생한 오류나 그로 인한 문제에 대한 책임은 이용자 본인에게 있으며, O.Poong은 이에 대해 책임을 지지 않아요. 제출하기 전에 나이스에서 실제 입력 결과를 확인해 주세요.</p>
+        <div class="neisCredits">
+          <p>원작 <a href="https://refresh.cv/jh.ham" target="_blank" rel="noopener noreferrer">kidevelop</a> · <a href="https://hjh010501.github.io/neis-counter/" target="_blank" rel="noopener noreferrer">원본 계산기</a> · <a href="https://github.com/hjh010501/neis-counter" target="_blank" rel="noopener noreferrer">GitHub 소스</a> · <a href="https://github.com/hjh010501/neis-counter/blob/master/LICENSE" target="_blank" rel="noopener noreferrer">MIT 라이선스</a></p>
+          <details>
+            <summary>기여한 분들</summary>
+            <p><a href="https://github.com/Dongyeongkim" target="_blank" rel="noopener noreferrer">김동영</a>, <a href="https://github.com/rycont" target="_blank" rel="noopener noreferrer">정한(Rycont)</a>, <a href="https://github.com/cokia" target="_blank" rel="noopener noreferrer">한우영</a>, <a href="https://github.com/hajin-chung" target="_blank" rel="noopener noreferrer">정하진</a>, <a href="https://github.com/bshyuunn" target="_blank" rel="noopener noreferrer">배송현</a>, <a href="https://github.com/mcgun1234" target="_blank" rel="noopener noreferrer">최수현</a>, <a href="https://github.com/b0u0b-0w0" target="_blank" rel="noopener noreferrer">김서진</a>, <a href="https://github.com/jjoonleo" target="_blank" rel="noopener noreferrer">박이준</a>, <a href="https://github.com/chanheecho426" target="_blank" rel="noopener noreferrer">조찬희</a></p>
+          </details>
+        </div>
+      </section>
 
-
+      <section class="section view" id="view-festival" aria-labelledby="festivalTitle">
+        <div class="sectionHeader"><div><h2 id="festivalTitle">봉황제</h2></div></div>
+        <div class="festivalEmpty">
+          <span class="v3Icon" aria-hidden="true">⚑</span>
+          <h3>현재 공사 중이에요</h3>
+          <p>빠른 시일 안에 준비해서 제공할게요.</p>
+          <button class="btn ghost" type="button" onclick="go('home')">홈으로 돌아가기</button>
+        </div>
+      </section>
 
       <section class="section view" id="view-gohome">
         <div class="sectionHeader">
@@ -2921,7 +2978,7 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--pri)}
           </article>
           <article class="toolCard">
             <b>개인정보 안내</b>
-            <p>이름과 시간표 입력 내용은 사용자의 기기 브라우저 저장소에 저장됩니다. 서버로 별도 전송하지 않습니다.</p>
+            <p>이름, 학년과 시간표 입력 내용은 이 기기의 브라우저에 저장됩니다. 글자수 계산기에서 입력한 글은 현재 열린 화면에서만 계산합니다.</p>
           </article>
         </div>
       </section>
@@ -3033,13 +3090,13 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--pri)}
       <div id="setupStepPrivacy" class="setupStep active">
         <b style="color:var(--text)">개인정보 수집·이용에 동의해 주세요</b>
         <div style="margin-top:8px">
-          O.Poong은 맞춤형 화면을 제공하기 위해 이름, 알레르기 선택값, 홈화면 위젯 선택값을 이 기기의 브라우저 저장소에 저장해요.
+          O.Poong은 맞춤형 화면을 제공하기 위해 이름, 학년, 알레르기 선택값, 홈화면 위젯 선택값을 이 기기의 브라우저 저장소에 저장해요.
         </div>
         <div class="privacyBox">
           <b style="color:var(--text)">수집 항목</b><br>
-          이름, 알레르기 번호 선택값, 홈화면 위젯 선택값<br><br>
+          이름, 학년, 알레르기 번호 선택값, 홈화면 위젯 선택값<br><br>
           <b style="color:var(--text)">이용 목적</b><br>
-          사용자 이름이 포함된 맞춤 안내 문구 표시, 급식 알레르기 강조 표시, 홈화면 위젯 구성 저장<br><br>
+          이름을 포함한 맞춤 안내, 학년별 시험 시간표, 급식 알레르기 강조, 홈 위젯 구성<br><br>
           <b style="color:var(--text)">보관 방식</b><br>
           입력값은 서버로 전송하지 않고 사용자의 브라우저 localStorage에 저장됩니다. 브라우저 데이터 삭제 시 함께 삭제될 수 있습니다.<br><br>
           <b style="color:var(--text)">동의 거부</b><br>
@@ -3055,7 +3112,11 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--pri)}
         <b style="color:var(--text)">이름을 알려주세요</b>
         <div style="margin-top:8px">제가 이름을 어떻게 불러드리면 될까요??.</div>
         <input id="setupNameInput" class="setupNameInput" type="text" maxlength="12" placeholder="예: 길동">
-        <div class="muted" style="margin-top:10px;font-size:13px">이름은 이 브라우저에만 저장됩니다.</div>
+        <label class="setupGradeLabel" for="setupGrade">학년 <small>선택 사항</small></label>
+        <select class="v3Select" id="setupGrade">
+          <option value="">선택 안 함</option><option value="1">1학년</option><option value="2">2학년</option><option value="3">3학년</option>
+        </select>
+        <div class="muted" style="margin-top:10px;font-size:13px">이름과 학년은 이 브라우저에 저장됩니다.</div>
       </div>
 
       <div id="setupStepAllergy" class="setupStep">
@@ -3359,6 +3420,10 @@ function renderClassNowBar(now){
   if(!bar) return;
 
   const current = now || new Date();
+  if (opoongExamDay(current)) {
+    setClassNowBarVisible(false);
+    return;
+  }
   const jsDay = current.getDay();
   const dayIdx = jsDay - 1;
   let store;
@@ -4532,17 +4597,19 @@ function pageUrl(view){
 function initRoute(){
   const params = new URLSearchParams(window.location.search);
   const page = params.get("page") || "home";
+  const regularRequested = page === "timetable" && params.get("mode") === "regular";
   if(page === "game") { go("game"); return; }
-  const allowed = ["home","meal","schedule","timetable","gohome","evaluation","focus","onway","school","library","policy","about"];
+  const allowed = ["home","meal","schedule","timetable","exam","neis","festival","gohome","evaluation","focus","onway","school","library","policy","about"];
   const view = allowed.includes(page) ? page : "home";
 
-  go(view);
+  go(view, regularRequested);
 
   if(view === "meal") loadDefaultMeal();
   if(view === "schedule") scheduleLoadMonth();
-  if(view === "timetable") ttRenderTable();
 }
-function go(view){
+function go(view, regularRequested = false){
+  const examRequested = view === "exam";
+  if (examRequested) view = "timetable";
   if(view === "focus") view = "home";
   if(view === "game") { window.location.assign("https://hyukjunps.github.io/event.github.io/"); return; }
   if(view === "finger" || view === "weather") view = "home";
@@ -4558,12 +4625,15 @@ function go(view){
   setActiveNav(view);
   if(view === "gohome") renderGoHomeCount();
   if(view === "evaluation") initEvaluationPlans();
-  history.replaceState(null,"",pageUrl(view));
+  history.replaceState(null, "", pageUrl(examRequested ? "exam" : view) + (regularRequested ? "&mode=regular" : ""));
   window.scrollTo({top:0,behavior:"smooth"});
   if(view === "home") renderHomeWidgets();
   if(view === "weather") renderWeatherDetail();
   if(view === "meal") { renderAllergySelector(); renderFavoriteFoodEditor(); }
-  if(view === "timetable") ttRenderTable();
+  if(view === "timetable"){
+    setOpoongTimetable(!regularRequested && (examRequested || opoongExamDay()) ? "exam" : "regular");
+    ttRenderTable();
+  }
   if(view === "game") showMiniGameHub();
 
 }
@@ -4572,7 +4642,7 @@ function go(view){
 function applyTheme(theme){
   document.documentElement.setAttribute("data-theme",theme);
   localStorage.setItem("opoong_theme",theme);
-  document.querySelector('meta[name="theme-color"]').setAttribute("content", theme==="dark" ? "#07111f" : "#1e40af");
+  document.querySelector('meta[name="theme-color"]').setAttribute("content", theme==="dark" ? "#10141e" : "#f2f5fa");
 }
 $("#btnLight").addEventListener("click",()=>applyTheme("light"));
 $("#btnDark").addEventListener("click",()=>applyTheme("dark"));
@@ -4849,6 +4919,7 @@ function openSetupModalSafely(){
 
   const nameInput = $("#setupNameInput");
   if(nameInput) nameInput.value = localStorage.getItem(USER_NAME_KEY) || "";
+  $("#setupGrade").value = getOpoongGrade();
 
   const favoriteInput = $("#setupFavoriteInput");
   if(favoriteInput) favoriteInput.value = "";
@@ -4925,7 +4996,7 @@ function setupNext(){
     }
   }
 
-  if(setupStepIndex === 1) saveSetupName();
+  if(setupStepIndex === 1) saveSetupIdentity();
   if(setupStepIndex === 2) saveSetupAllergy();
   if(setupStepIndex === 3) saveSetupFavoriteFoods();
 
@@ -4936,10 +5007,11 @@ function setupPrev(){
   setupStepIndex = Math.max(0, setupStepIndex - 1);
   renderSetupStep();
 }
-function saveSetupName(){
+function saveSetupIdentity(){
   const input = $("#setupNameInput");
   const name = String(input?.value || "").trim();
   localStorage.setItem(USER_NAME_KEY, name || "사용자");
+  setOpoongGrade($("#setupGrade").value);
   updateUserBadge();
 }
 function saveSetupAllergy(){
@@ -4970,7 +5042,7 @@ function finishFirstSetup(){
     return;
   }
 
-  saveSetupName();
+  saveSetupIdentity();
   saveSetupAllergy();
   saveSetupFavoriteFoods();
   saveSetupWidgets();
@@ -5053,8 +5125,8 @@ function weatherSnapshot(data){
 function renderPersonalHeroLine(){
   const box = $("#personalHeroLine"), sub = $("#personalHeroWeatherLine");
   const name = String(localStorage.getItem(USER_NAME_KEY) || "사용자").trim() || "사용자";
-  if(box) box.textContent = `${name}님, 오늘 학교생활도 오풍과 함께.`;
-  if(sub) sub.textContent = "오늘 급식과 시간표, 필요한 학교 소식을 한눈에 확인하세요.";
+  if(box) box.textContent = name === "사용자" ? "오늘의 학교생활" : `${name}님의 학교생활`;
+  if(sub) sub.textContent = "급식, 시간표, 학사일정을 확인해요.";
 }
 
 async function fetchMealsDay(sdCode, ymd){
@@ -5328,6 +5400,8 @@ function ttRenderTable(){
   requestAnimationFrame(fitHomeWidgets);
 }
 function homeRenderTodayTimetable(){
+  if (renderOpoongExamPreview()) return;
+  $("#homeTTTitle").textContent = "오늘의 시간표";
   const store = ttLoad();
   const map = [6,0,1,2,3,4,5];
   const dayIdx = map[new Date().getDay()];
@@ -5939,6 +6013,9 @@ const GLOBAL_SEARCH_STATIC = [
   {title:"급식 조회",description:"오늘 또는 날짜별 급식 확인",type:"메뉴",route:"meal",keywords:"급식 조식 중식 석식 메뉴 밥"},
   {title:"학사일정",description:"학교 행사와 월별 달력",type:"메뉴",route:"schedule",keywords:"일정 시험 행사 방학 개학"},
   {title:"시간표",description:"요일별 수업 시간표",type:"메뉴",route:"timetable",keywords:"시간표 교시 수업 과목"},
+  {title:"기말고사 시간표",description:"2026학년도 2학기 · 학년별 시간표",type:"메뉴",route:"exam",keywords:"시험 기말 고사 학년 교시"},
+  {title:"나이스 글자수 계산기 2.0",description:"나이스 글자수와 바이트 계산",type:"메뉴",route:"neis",keywords:"NEIS 바이트 글자수 세특 생기부"},
+  {title:"봉황제",description:"현재 공사 중",type:"메뉴",route:"festival",keywords:"축제 풍산고 행사"},
   {title:"온웨이에듀",description:"상벌점·외출 관리 시스템",type:"바로가기",route:"onway",keywords:"상점 벌점 외출"},
   {title:"학교 홈페이지",description:"풍산고등학교 공식 사이트",type:"바로가기",route:"school",keywords:"학교 공지 공식"},
   {title:"도서관 조회",description:"풍산고 도서관 자료 검색",type:"바로가기",route:"library",keywords:"책 도서 독서"},
@@ -6155,6 +6232,7 @@ async function renderHomeWidgets(){
   renderPersonalHeroLine();
   renderHomeWeather();
   renderHomeMeal();
+  homeRenderTodayTimetable();
 
   try{
     $("#homeSchDate").textContent = todayStr();
@@ -6162,8 +6240,6 @@ async function renderHomeWidgets(){
     const byDate = await fetchScheduleMonthProxy(todayYYYYMM());
     homeRenderTodaySchedule(byDate);
   }catch{ $("#homeSchBody").innerHTML = `<div class="muted">학사일정을 불러오지 못했어요.</div>`; }
-
-  homeRenderTodayTimetable();
 }
 
 
@@ -6221,11 +6297,21 @@ function initAdminPointMode(){const logo=document.getElementById("adminLogoTrigg
 
 </script>
 
-<aside id="adRemovalBanner" class="adRemovalBanner" role="status" hidden>
-  <span class="adRemovalCheck" aria-hidden="true">✓</span>
-  <span><strong>오풍의 광고를 모두 제거했어요.</strong><span class="adRemovalSub">더 가벼워진 오풍을 이용해 보세요.</span></span>
-  <button type="button" onclick="closeReleaseIntro()" aria-label="광고 제거 안내 닫기">×</button>
-</aside>
+<dialog id="releaseDialog" class="v3Release" aria-labelledby="releaseTitle">
+  <div class="releaseV3Header">
+    <span class="v3Icon" aria-hidden="true">✦</span>
+    <form method="dialog"><button class="v3Close" aria-label="업데이트 안내 닫기" autofocus>×</button></form>
+  </div>
+  <p class="v3Eyebrow">O.Poong 3.0</p>
+  <h2 id="releaseTitle">신기능이 출시되었어요!</h2>
+  <ul class="v3ReleaseLinks">
+    <li><button type="button" onclick="openOpoongReleasePage('neis')"><strong>나이스 글자수 계산기 2.0</strong><small>글자수와 남은 바이트를 실시간으로 확인해요.</small><span aria-hidden="true">›</span></button></li>
+    <li><button type="button" onclick="openOpoongReleasePage('exam')"><strong>학년별 기말고사 시간표</strong><small>학년을 한 번 선택하면 내 시험 시간표가 바로 열려요.</small><span aria-hidden="true">›</span></button></li>
+    <li><button type="button" onclick="openOpoongReleasePage('festival')"><strong>봉황제 탭</strong><small>현재 공사 중이에요.</small><span aria-hidden="true">›</span></button></li>
+  </ul>
+  <form method="dialog"><button class="btn primary v3ReleaseDone">확인</button></form>
+</dialog>
+
 <nav class="thumbNav" aria-label="하단 주요 메뉴">
   <button class="thumbTab" data-view="home" type="button" onclick="go('home')"><span aria-hidden="true">⌂</span>홈</button>
   <button class="thumbTab" data-view="meal" type="button" onclick="go('meal');loadDefaultMeal()"><span aria-hidden="true">♨</span>급식</button>
@@ -6261,20 +6347,6 @@ function initAdminPointMode(){const logo=document.getElementById("adminLogoTrigg
   <button class="thumbSettings" type="button" onclick="closeThumbMenu();openOpoongBackup()">백업·복원</button>
 </dialog>
 <script>
-let adRemovalTimer;
-const AD_REMOVAL_SEEN_KEY='opoong_ads_removed_2026_11_05';
-function openReleaseIntro(manual=false){
-  const banner=document.getElementById('adRemovalBanner');
-  if(!banner)return;
-  if(!manual){try{if(localStorage.getItem(AD_REMOVAL_SEEN_KEY)==='1')return;}catch{}}
-  banner.hidden=false;
-  try{localStorage.setItem(AD_REMOVAL_SEEN_KEY,'1');}catch{}
-  clearTimeout(adRemovalTimer);adRemovalTimer=setTimeout(closeReleaseIntro,12000);
-}
-function closeReleaseIntro(){
-  const banner=document.getElementById('adRemovalBanner');if(banner)banner.hidden=true;
-  clearTimeout(adRemovalTimer);
-}
 function closeThumbMenu(){
   const dialog=document.getElementById('thumbMenu');if(dialog?.open)dialog.close();
   document.getElementById('thumbMenuButton')?.setAttribute('aria-expanded','false');
@@ -6293,8 +6365,7 @@ window.addEventListener('load',()=>{
   dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeThumbMenu();}});
   dialog.addEventListener('close',()=>document.getElementById('thumbMenuButton').setAttribute('aria-expanded','false'));
   window.matchMedia('(max-width:760px)').addEventListener('change',e=>{if(!e.matches)closeThumbMenu();});
-  if(!document.body.classList.contains('setup-pending'))openReleaseIntro();
-  else{const observer=new MutationObserver(()=>{if(!document.body.classList.contains('setup-pending')){observer.disconnect();openReleaseIntro();}});observer.observe(document.body,{attributes:true,attributeFilter:['class']});}
+
 });
 </script>
 </body>

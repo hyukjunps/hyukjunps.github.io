@@ -2,7 +2,7 @@
   const format = "opoong-backup";
   const maxBytes = 4 * 1024 * 1024;
   const keys = new Set([
-    "opoong_theme", "opoong_home_widgets", "opoong_user_name_v1", "opoong_tt_v2",
+    "opoong_theme", "opoong_home_widgets", "opoong_user_name_v1", "opoong_grade_v1", "opoong_tt_v2",
     "opoong_allergy_numbers_v1", "opoong_favorite_foods_v1", "opoong_go_home_count",
     "opoong_ddays_v1", "opoong_dday_auto_v1", "opoong_dday_expire_v1",
     "opoong_focus_log_v1", "opoong_focus_selected_subject_v1", "opoong_focus_subjects_v1",
