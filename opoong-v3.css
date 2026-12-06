@@ -276,8 +276,9 @@ html[data-theme="dark"] .neisResults[data-level="over"] { --meter: #ff97aa; }
 
 @media (max-width: 760px) {
   .wrap { padding: 10px 12px 16px; }
-  .topbar { padding: 10px 12px; border-radius: 18px; }
-  .topbar .btn { min-height: 37px; }
+  .topbar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 9px; padding: 10px 12px; border-radius: 18px; }
+  .topbar .actions { justify-content: flex-start; gap: 5px; }
+  .topbar .btn { min-height: 34px; padding: 6px 8px; }
   #view-home .homeDashboardHero { border-radius: 21px; padding: 23px 18px !important; }
   #view-home .homeDashboardHero::before { transform: translateX(80px) scale(.8); }
   #view-home .heroActions :is(.btn, .bigBtn) { min-height: 40px; padding: 8px 10px; font-size: 12px; }
@@ -287,6 +288,6 @@ html[data-theme="dark"] .neisResults[data-level="over"] { --meter: #ff97aa; }
   .homeV3Shortcut { padding: 10px; border-radius: 16px; }
   .thumbNav { border-radius: 18px 18px 0 0; }
   .neisGrid { grid-template-columns: minmax(0, 1fr); }
-  .neisEditor textarea { min-height: 140px; }
+  .neisEditor textarea { height: 146px; min-height: 130px; }
   .examTables { grid-template-columns: minmax(0, 1fr); }
 }
