@@ -112,11 +112,18 @@ function renderOpoongExamPreview() {
   const subjects = day.subjects[grade];
   $("#homeTTTitle").textContent = "오늘의 시험 시간표";
   $("#homeTTDay").textContent = grade ? `${grade}학년` : day.label;
-  const summary = !subjects ? "" : `<ul class="examPreviewList">${subjects.map((items, index) =>
-    items.length ? `<li><b>${index + 1}교시</b> ${items.map(item => item.split(" (")[0]).join(" · ")}</li>` : ""
-  ).join("")}</ul>`;
-  const label = grade === "3" ? "1·2학년 시험 시간표 보기" : grade ? "전체 시험 시간표 보기" : "학년 선택하고 시간표 보기";
-  $("#homeTTBody").innerHTML = `${summary}<a class="examPreviewLink" href="/?page=exam" onclick="event.preventDefault();go('exam')">${label}</a>`;
+  $("#homeTTAction").textContent = grade ? "시험 시간표 전체 보기" : "학년 선택하고 보기";
+  if (!subjects) {
+    $("#homeTTBody").innerHTML = grade === "3"
+      ? '<p class="homeWidgetEmpty">3학년 시험 과목은 학교 안내에서 확인해 주세요.</p>'
+      : '<p class="homeWidgetEmpty">학년을 선택하면 오늘 시험 과목이 표시돼요.</p>';
+    return true;
+  }
+  $("#homeTTBody").innerHTML = `<ol class="homeTimetableList homeExamList">${subjects.map((items, index) => {
+    if (!items.length) return "";
+    const names = items.map(item => item.split(" (")[0]).join(" · ");
+    return `<li><span class="homePeriod">${index + 1}교시</span><div><strong>${escapeHtml(names)}</strong><small>${EXAM_PERIODS[index]}</small></div></li>`;
+  }).join("")}</ol>`;
   return true;
 }
 
@@ -259,6 +266,7 @@ window.addEventListener("load", () => {
     if (today === knownDate) return;
     knownDate = today;
     homeRenderTodayTimetable();
+    renderPersonalHeroLine();
     if ($("#view-timetable").classList.contains("active")) {
       if (opoongExamDay()) setOpoongTimetable("exam");
       else renderOpoongExam();

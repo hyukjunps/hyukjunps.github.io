@@ -2557,9 +2557,9 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--pri)}
 }
 </style>
 <link rel="stylesheet" href="./opoong-v3.css">
-<link rel="stylesheet" href="./opoong-dashboard.css">
-<script src="./opoong-v3.js" defer></script>
-<script src="./opoong-ranking.js" defer></script>
+<link rel="stylesheet" href="./opoong-dashboard.css?v=20261207">
+<script src="./opoong-v3.js?v=20261207" defer></script>
+<script src="./opoong-ranking.js?v=20261207" defer></script>
 </head>
 
 <body class="setup-pending home-view">
@@ -2680,8 +2680,8 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--pri)}
       <section class="section view active" id="view-home">
         <div class="homeDashboard">
           <div class="homeDashboardHero">
+            <time id="homeDateHeading" class="homeDashboardDate"></time>
             <h2 id="personalHeroLine" class="homeDashboardTitle">오늘의 학교생활</h2>
-            <p id="personalHeroWeatherLine" class="homeDashboardMessage">급식, 시간표, 학사일정을 확인해요.</p>
             <button class="btn primary" id="homeVideoButton" type="button" aria-haspopup="dialog" aria-controls="homeVideoDialog" hidden>▶ 영상 재생</button>
           </div>
 
@@ -2697,18 +2697,18 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--pri)}
           <aside class="homeDashboardWidgets" aria-label="오늘의 위젯">
             <div class="widget" data-home-widget="meal">
               <div class="widgetHead"><span class="widgetName"><span class="widgetIcon"><svg class="opIcon" aria-hidden="true"><use href="#op-icon-meal"></use></svg></span><b id="homeMealTitle">오늘의 급식</b></span><span class="pill" id="homeMealDate">-</span></div>
-              <div class="widgetBody" id="homeMealBody"><div class="muted">불러오는 중…</div></div>
+              <div class="widgetBody" id="homeMealBody" tabindex="0" aria-label="급식 메뉴"><div class="muted">불러오는 중…</div></div>
               <button class="widgetMore" type="button" onclick="openHomeMealDetails()">급식 전체 보기</button>
+            </div>
+            <div class="widget" data-home-widget="timetable">
+              <div class="widgetHead"><span class="widgetName"><span class="widgetIcon"><svg class="opIcon" aria-hidden="true"><use href="#op-icon-timetable"></use></svg></span><b id="homeTTTitle">오늘의 시간표</b></span><span class="pill" id="homeTTDay">-</span></div>
+              <div class="widgetBody" id="homeTTBody"><div class="muted">시간표를 입력하면 표시됩니다.</div></div>
+              <button class="widgetMore" id="homeTTAction" type="button" onclick="go('timetable')">시간표 전체 보기</button>
             </div>
             <div class="widget" data-home-widget="schedule">
               <div class="widgetHead"><span class="widgetName"><span class="widgetIcon"><svg class="opIcon" aria-hidden="true"><use href="#op-icon-schedule"></use></svg></span><b>오늘의 학사일정</b></span><span class="pill" id="homeSchDate">-</span></div>
               <div class="widgetBody" id="homeSchBody"><div class="muted">불러오는 중…</div></div>
               <button class="widgetMore" type="button" onclick="go('schedule'); scheduleLoadToday()">학사일정 전체 보기</button>
-            </div>
-            <div class="widget" data-home-widget="timetable">
-              <div class="widgetHead"><span class="widgetName"><span class="widgetIcon"><svg class="opIcon" aria-hidden="true"><use href="#op-icon-timetable"></use></svg></span><b id="homeTTTitle">오늘의 시간표</b></span><span class="pill" id="homeTTDay">-</span></div>
-              <div class="widgetBody" id="homeTTBody"><div class="muted">시간표를 입력하면 표시됩니다.</div></div>
-              <button class="widgetMore" type="button" onclick="go('timetable')">시간표 전체 보기</button>
             </div>
             <div class="widget" data-home-widget="weather">
               <div class="widgetHead"><span class="widgetName"><span class="widgetIcon"><svg class="opIcon" aria-hidden="true"><use href="#op-icon-weather"></use></svg></span><b>풍산고 날씨</b></span><span class="weatherWidgetHeadActions"><span class="pill" id="homeWeatherStatus">확인 중</span></span></div>
@@ -2918,7 +2918,10 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--pri)}
           <div class="goHomeCounterCard">
             <div class="goHomeCountLabel">이 기기의 누적 기록</div>
             <div class="goHomeCount" id="goHomeCount">0</div>
-            <button class="goHomePressBtn" id="goHomePressBtn" type="button" onclick="addGoHomeCount()">집가고 싶어요</button>
+            <div class="goHomeTapArea">
+              <button class="goHomePressBtn" id="goHomePressBtn" type="button" onclick="addGoHomeCount(event)"><svg class="opIcon" aria-hidden="true"><use href="#op-icon-gohome"></use></svg><span>집가고 싶어요</span></button>
+              <div class="goHomeEffects" id="goHomeEffects" aria-hidden="true"></div>
+            </div>
             <p class="goHomeLocalNote">랭킹에 참여하면 그 이후부터 누른 횟수가 순위에 반영돼요.</p>
           </div>
           <div class="rankCard">
@@ -2927,8 +2930,10 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--pri)}
               <button id="rankRefresh" class="smallbtn ghost" type="button">새로고침</button>
             </div>
             <div id="rankSignup" class="rankSignup">
-              <div class="rankDrawIcon" aria-hidden="true"><svg class="opIcon"><use href="#op-icon-spark"></use></svg></div>
-              <div><strong>내 닉네임 뽑기</strong><p>꾸며주는 말 + 동물 + 번호를 처음 한 번 무작위로 뽑아요. 뽑은 닉네임은 변경할 수 없고, 오풍의 공식 입장을 나타내지 않아요.</p></div>
+              <div class="rankDrawIcon" aria-hidden="true">
+                <div><svg class="opIcon"><use href="#op-icon-spark"></use></svg></div><span>?</span>
+              </div>
+              <div class="rankDrawCopy"><strong>동물 닉네임 뽑기</strong><p>꾸며주는 말, 동물, 번호를 무작위로 한 번 뽑아요. 결과는 변경할 수 없으며, 오풍의 공식 입장을 나타내지 않아요.</p></div>
               <label class="rankConsent"><input id="rankConsent" type="checkbox"> 닉네임과 점수의 공개 범위를 확인했고, 개인정보 처리 및 이용약관에 동의해요.</label>
               <div class="rankSignupActions">
                 <button id="rankJoin" class="smallbtn primary" type="button" disabled>뽑고 참여하기</button>
@@ -2936,7 +2941,7 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--pri)}
               </div>
             </div>
             <div id="rankIdentity" class="rankIdentity" hidden>
-              <div><span>내 닉네임</span><strong id="rankNickname"></strong><small id="rankMyCount"></small></div>
+              <div><span>내 닉네임</span><strong id="rankNickname"></strong><small id="rankMyCount"></small><small id="rankSyncLabel"></small></div>
               <button id="rankLeave" class="smallbtn ghost" type="button">랭킹 기록 삭제</button>
             </div>
             <p class="rankStatus" id="rankStatus" role="status"></p>
@@ -4618,12 +4623,13 @@ function renderGoHomeCount(){
   if(navCount) navCount.textContent = count.toLocaleString("ko-KR");
 }
 
-function addGoHomeCount(){
+function addGoHomeCount(event){
   const next = getGoHomeCount() + 1;
   goHomeMemoryCount = next;
   try{ localStorage.setItem(GO_HOME_COUNT_KEY, String(next)); }catch{}
   renderGoHomeCount();
   queueGoHomeRankingClick();
+  playGoHomeTap(event);
 
   const mainCount = document.getElementById("goHomeCount");
   if(mainCount){
@@ -5186,11 +5192,13 @@ function weatherSnapshot(data){
   };
 }
 
+const HOME_DATE_FORMAT = new Intl.DateTimeFormat("ko-KR", {timeZone: "Asia/Seoul", month: "long", day: "numeric", weekday: "long"});
 function renderPersonalHeroLine(){
-  const box = $("#personalHeroLine"), sub = $("#personalHeroWeatherLine");
-  const name = String(localStorage.getItem(USER_NAME_KEY) || "사용자").trim() || "사용자";
-  if(box) box.textContent = name === "사용자" ? "오늘의 학교생활" : `${name}님의 학교생활`;
-  if(sub) sub.textContent = "급식, 시간표, 학사일정을 확인해요.";
+  const name = String(localStorage.getItem(USER_NAME_KEY) || "").trim();
+  $("#personalHeroLine").textContent = !name || name === "사용자" ? "오늘의 학교생활" : `${name}님의 학교생활`;
+  const date = new Date();
+  $("#homeDateHeading").dateTime = opoongKoreaDate(date);
+  $("#homeDateHeading").textContent = HOME_DATE_FORMAT.format(date);
 }
 
 async function fetchMealsDay(sdCode, ymd){
@@ -5409,12 +5417,20 @@ function scheduleLoadToday(){
   scheduleLoadMonth();
 }
 function homeRenderTodaySchedule(byDate){
-  const iso = todayStr();
+  const iso = opoongKoreaDate();
   const items = byDate[iso] || [];
+  const title = item => escapeHtml(item.title || item);
+  const future = Object.keys(byDate).filter(date => date > iso && byDate[date]?.length).sort().slice(0, 2);
+  const upcoming = future.map(date => {
+    const label = compactHomeDate(date);
+    return `<li><time datetime="${date}">${label}</time><span>${byDate[date].map(title).join(" · ")}</span></li>`;
+  }).join("");
   $("#homeSchDate").textContent = compactHomeDate(iso);
-  $("#homeSchBody").innerHTML = items.length
-    ? `<ul style="padding-left:18px;margin:0;line-height:1.8">${items.map(it=>`<li>${escapeHtml(it.title || it)}</li>`).join("")}</ul>`
-    : `<div class="muted">오늘은 학사일정이 없어요.</div>`;
+  const todaysList = items.length
+    ? `<ul class="homeScheduleList">${items.map(item => `<li>${title(item)}</li>`).join("")}</ul>`
+    : '<p class="homeWidgetEmpty">오늘은 학사일정이 없어요.</p>';
+  $("#homeSchBody").innerHTML = todaysList +
+    (upcoming ? `<div class="homeScheduleUpcoming"><b>다가오는 일정</b><ul>${upcoming}</ul></div>` : "");
 }
 
 const TT_KEY = "opoong_tt_v2";
@@ -5465,6 +5481,7 @@ function ttRenderTable(){
 function homeRenderTodayTimetable(){
   if (renderOpoongExamPreview()) return;
   $("#homeTTTitle").textContent = "오늘의 시간표";
+  $("#homeTTAction").textContent = "시간표 전체 보기";
   const store = ttLoad();
   const map = [6,0,1,2,3,4,5];
   const dayIdx = map[new Date().getDay()];
@@ -5472,11 +5489,11 @@ function homeRenderTodayTimetable(){
   const items = [];
   for(let p=1; p<=store.periods; p++){
     const v = store.data[`${p}_${dayIdx}`];
-    if(v && v.trim()) items.push(`${p}교시: ${v}`);
+    if(v && v.trim()) items.push({period:p, subject:v});
   }
   $("#homeTTBody").innerHTML = items.length
-    ? `<ul style="padding-left:18px;margin:0;line-height:1.8">${items.map(x=>`<li>${escapeHtml(x)}</li>`).join("")}</ul>`
-    : `<div class="muted">오늘 시간표가 없습니다.</div>`;
+    ? `<ol class="homeTimetableList">${items.map(({period, subject}) => `<li><span class="homePeriod">${period}교시</span><strong>${escapeHtml(subject)}</strong></li>`).join("")}</ol>`
+    : '<p class="homeWidgetEmpty">오늘은 등록된 수업이 없어요.</p>';
 }
 
 function openOnway(){ window.open(ONWAY_URL,"_blank","noopener,noreferrer"); }
@@ -5676,24 +5693,29 @@ async function renderHomeWeather(){
     const temp = Number.isFinite(current.temperatureC) ? `${current.temperatureC}℃` : "-";
 
     status.textContent = "현재";
+    const readings = [
+      ["습도", current.humidityPercent, "%"],
+      ["바람", current.windSpeedMs, "m/s"],
+      ["1시간 강수", current.precipitationMm1h, "mm"]
+    ].filter(([, value]) => Number.isFinite(value));
+    const details = readings.map(([label, value, unit]) => `<div><dt>${label}</dt><dd>${value}${unit}</dd></div>`).join("");
     body.innerHTML = `
       <div class="weatherNowCompact">
         <span class="weatherIcon" aria-hidden="true">${weatherIconFor(currentItem)}</span>
         <div class="weatherCurrentLine">
           <span class="weatherTemp">${escapeHtml(temp)}</span>
-          <span class="weatherCondition" title="${escapeHtml(currentSky)}">· ${escapeHtml(currentSky)}</span>
+          <span class="weatherCondition" title="${escapeHtml(currentSky)}">${escapeHtml(currentSky)}</span>
         </div>
-      </div>`;
+      </div>
+      ${details ? `<dl class="homeWeatherDetails">${details}</dl>` : ""}`;
 
     renderWeatherAlertBanner(data);
-    renderPersonalHeroLine(data);
   }catch(err){
     console.error("O.Poong weather:", err);
     status.textContent = "연결 오류";
     body.innerHTML = `<div class="muted">현재 날씨를 불러오지 못했어요.</div>`;
     const banner = $("#weatherAlertBanner");
     if(banner) banner.hidden = true;
-    renderPersonalHeroLine();
   }
 }
 
@@ -6241,14 +6263,14 @@ function renderHomeMealOverview(meals, preview){
     const label = menu.replace(/\s*\([0-9. ]+\)\s*$/, "");
     return {label, allergies, favorite};
   });
-  // Show any matching allergy along with the first dishes in a compact summary.
+  // Keep matching allergens near the top on narrow screens.
   const order = [...rows.filter(item => item.allergies.length), ...rows.filter(item => !item.allergies.length)];
-  const list = order.slice(0, 4).map(item => {
+  const list = order.map(item => {
     const note = item.allergies.length ? ' <span class="homeMenuAllergy">알레르기 주의</span>'
       : item.favorite ? ' <span class="homeMenuFavorite">선호</span>' : '';
     return `<li><span title="${escapeHtml(item.label)}">${escapeHtml(item.label)}</span>${note}</li>`;
   }).join("");
-  return `<div class="homeMealType">${escapeHtml(featured.type)}${order.length > 4 ? ` · 총 ${order.length}가지` : ""}</div><ul class="homeMealList">${list}</ul>`;
+  return `<div class="homeMealType">${escapeHtml(featured.type)} · 총 ${order.length}가지</div><ul class="homeMealList">${list}</ul>`;
 }
 let homeMealPreview, homeMealRequestId = 0, mealPreviewTimer;
 async function renderHomeMeal(preview = mealPreview()){
@@ -6277,8 +6299,22 @@ function refreshMealPreview(){
      autoMealPreview && dateChanged(autoMealPreview)) loadDefaultMeal(preview);
 }
 
+function fitHomeDashboard(){
+  const dashboard = $("#view-home .homeDashboard");
+  if (!dashboard.offsetWidth) return;
+  const top = dashboard.getBoundingClientRect().top + window.scrollY;
+  dashboard.style.setProperty("--home-available-height", `${Math.floor(window.innerHeight - top - 12)}px`);
+}
+window.addEventListener("resize", fitHomeDashboard);
+window.addEventListener("load", () => {
+  if (!("ResizeObserver" in window)) return;
+  const observer = new ResizeObserver(fitHomeDashboard);
+  [$(".topbar"), $("#topStatusGrid"), $(".sideNav")].forEach(element => observer.observe(element));
+});
+
 async function renderHomeWidgets(){
   applyHomeWidgetConfig();
+  fitHomeDashboard();
   renderDdayWidget();
   renderPersonalHeroLine();
   renderHomeWeather();

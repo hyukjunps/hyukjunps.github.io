@@ -6,11 +6,15 @@ const rankNumber = new Intl.NumberFormat("ko-KR");
 let rankBoardRequest = 0;
 let rankQueueRunning = false;
 let rankProfileBusy = false;
+let rankPlayer = null;
+let rankFlushTimer;
+let tapButtonAnimation;
+let tapRandomStep = 0;
 
 function rankToken(create = false) {
   let token = localStorage.getItem(RANK_TOKEN_KEY);
   if (token || !create) return token;
-  token = Array.from(crypto.getRandomValues(new Uint8Array(32)), v => v.toString(16).padStart(2, "0")).join("");
+  token = "v2." + Array.from(crypto.getRandomValues(new Uint8Array(32)), v => v.toString(16).padStart(2, "0")).join("");
   localStorage.setItem(RANK_TOKEN_KEY, token);
   return token;
 }
@@ -32,12 +36,13 @@ function rankStatus(text) {
 }
 
 function renderRankPlayer(player, reveal = false) {
+  rankPlayer = player;
   const box = $("#rankIdentity");
   $("#rankSignup").hidden = Boolean(player);
   box.hidden = !player;
   if (!player) return;
   $("#rankNickname").textContent = player.nickname;
-  $("#rankMyCount").textContent = rankNumber.format(player.count) + "번 · 랭킹 기록";
+  renderRankPending();
   if (reveal) {
     box.classList.add("reveal");
     $("#rankNickname").tabIndex = -1;
@@ -45,25 +50,27 @@ function renderRankPlayer(player, reveal = false) {
   }
 }
 
+function renderRankBoard(rankings) {
+  const rows = rankings.slice(0, 20).map((record, index) => {
+    const item = document.createElement("li");
+    for (const [tag, text] of [["span", index + 1], ["span", record.nickname], ["strong", rankNumber.format(record.count) + "번"]]) {
+      const cell = document.createElement(tag);
+      cell.textContent = text;
+      item.append(cell);
+    }
+    return item;
+  });
+  $("#rankBoard").replaceChildren(...rows);
+  rankStatus(rows.length ? "" : "아직 순위에 오른 기록이 없어요.");
+}
+
 async function refreshRankBoard() {
   const request = ++rankBoardRequest;
-  const board = $("#rankBoard");
   const refresh = $("#rankRefresh");
   refresh.disabled = true;
   try {
     const {rankings} = await rankRequest("rankings");
-    if (request !== rankBoardRequest) return;
-    const rows = rankings.slice(0, 20).map((record, index) => {
-      const item = document.createElement("li");
-      for (const [tag, text] of [["span", index + 1], ["span", record.nickname], ["strong", rankNumber.format(record.count) + "번"]]) {
-        const cell = document.createElement(tag);
-        cell.textContent = text;
-        item.append(cell);
-      }
-      return item;
-    });
-    board.replaceChildren(...rows);
-    rankStatus(rows.length ? "" : "아직 순위에 오른 기록이 없어요.");
+    if (request === rankBoardRequest) renderRankBoard(rankings);
   } catch {
     if (request === rankBoardRequest) rankStatus("랭킹을 불러오지 못했어요. 새로고침해 주세요.");
   } finally {
@@ -76,7 +83,8 @@ async function loadGoHomeRanking() {
   if (!readOpoongPreference(RANK_JOINED_KEY) || rankProfileBusy) return;
   try {
     const {player} = await rankRequest("me", {token: rankToken()});
-    renderRankPlayer(player);
+    if (!readOpoongPreference(RANK_JOINED_KEY) || rankProfileBusy) return;
+    if (!rankPlayer || !player || player.count >= rankPlayer.count) renderRankPlayer(player);
     if (player) flushRankQueue();
     else clearRankParticipation();
   } catch {
@@ -89,6 +97,7 @@ function rankPendingEvents() {
 }
 
 function clearRankParticipation() {
+  clearTimeout(rankFlushTimer);
   localStorage.removeItem(RANK_JOINED_KEY);
   rankPendingEvents().forEach(key => localStorage.removeItem(key));
   renderRankPlayer(null);
@@ -101,9 +110,15 @@ async function joinGoHomeRanking() {
   rankProfileBusy = true;
   const button = $("#rankJoin");
   button.disabled = true;
-  button.textContent = "뽑는 중…";
+  const draw = $("#rankSignup");
+  button.textContent = "카드를 여는 중…";
+  draw.classList.add("drawing");
   try {
-    const {player} = await rankRequest("join", {token: rankToken(true), version: 1});
+    const [result] = await Promise.all([
+      rankRequest("join", {token: rankToken(true), version: 1}),
+      new Promise(resolve => setTimeout(resolve, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 740))
+    ]);
+    const {player} = result;
     localStorage.setItem(RANK_JOINED_KEY, "1");
     renderRankPlayer(player, true);
     refreshRankBoard();
@@ -113,6 +128,7 @@ async function joinGoHomeRanking() {
     rankProfileBusy = false;
     button.disabled = !$("#rankConsent").checked;
     button.textContent = "뽑고 참여하기";
+    draw.classList.remove("drawing");
   }
 }
 
@@ -129,14 +145,54 @@ async function leaveGoHomeRanking() {
   } finally {
     rankProfileBusy = false;
     $("#rankLeave").disabled = false;
+    scheduleRankFlush(0);
   }
+}
+
+function playGoHomeTap(event) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const button = $("#goHomePressBtn");
+  const effects = $("#goHomeEffects");
+  if (event?.detail) {
+    const rect = effects.getBoundingClientRect();
+    button.style.setProperty("--tap-x", `${event.clientX - rect.left}px`);
+    button.style.setProperty("--tap-y", `${event.clientY - rect.top}px`);
+  } else {
+    button.style.setProperty("--tap-x", "50%");
+    button.style.setProperty("--tap-y", "50%");
+  }
+  tapButtonAnimation?.cancel();
+  tapButtonAnimation = button.animate([{transform:"scale(.97)"}, {transform:"scale(1.015)"}, {transform:"scale(1)"}], {duration:270, easing:"ease-out"});
+  const pop = document.createElement("span");
+  pop.textContent = "+1";
+  pop.style.setProperty("--pop-x", button.style.getPropertyValue("--tap-x"));
+  pop.style.setProperty("--pop-y", button.style.getPropertyValue("--tap-y"));
+  pop.style.setProperty("--pop-slide", `${(tapRandomStep++ % 5 - 2) * 13}px`);
+  effects.append(pop);
+  pop.addEventListener("animationend", () => pop.remove(), {once:true});
+  if (effects.childElementCount > 16) effects.firstElementChild.remove();
+}
+
+function renderRankPending() {
+  if (!rankPlayer) return;
+  const pending = rankPendingEvents().length;
+  $("#rankMyCount").textContent = rankNumber.format(rankPlayer.count + pending) + "번 · 랭킹 기록";
+  $("#rankSyncLabel").textContent = pending ? `공개 순위에 반영 중 (${rankNumber.format(pending)}번)` : "";
+}
+
+function scheduleRankFlush(delay) {
+  if (rankQueueRunning || rankProfileBusy) return;
+  clearTimeout(rankFlushTimer);
+  rankFlushTimer = setTimeout(flushRankQueue, delay);
 }
 
 function queueGoHomeRankingClick() {
   if (rankProfileBusy || !readOpoongPreference(RANK_JOINED_KEY)) return;
   try {
+    const firstPending = !rankPendingEvents().length;
     localStorage.setItem(RANK_PENDING + crypto.randomUUID(), "1");
-    flushRankQueue();
+    renderRankPending();
+    if (firstPending) scheduleRankFlush(80);
   } catch {
     rankStatus("이 기기에서 랭킹 기록을 저장할 수 없어요.");
   }
@@ -145,32 +201,35 @@ function queueGoHomeRankingClick() {
 async function flushRankQueue() {
   if (rankQueueRunning || rankProfileBusy || !readOpoongPreference(RANK_JOINED_KEY)) return;
   rankQueueRunning = true;
-  let submitted = false;
-  const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+  let retryAfter = 0;
   try {
     const token = rankToken();
     while (!rankProfileBusy && readOpoongPreference(RANK_JOINED_KEY)) {
-      const [key] = rankPendingEvents();
-      if (!key) break;
-      try {
-        const {player} = await rankRequest("click", {token, event: key.slice(RANK_PENDING.length)});
-        localStorage.removeItem(key);
-        if (readOpoongPreference(RANK_JOINED_KEY)) renderRankPlayer(player);
-        submitted = true;
-      } catch (error) {
-        if (error.status === 404) {
-          clearRankParticipation();
-          rankStatus("랭킹 참여가 끝났어요. 다시 참여하면 같은 닉네임으로 시작해요.");
-        } else if (error.status !== 429) {
-          rankStatus("아직 반영되지 않은 기록이 있어요. 새로고침하면 다시 연결해요.");
-        }
-        if (error.status !== 429) return;
-      }
-      await wait(180);
+      const keys = rankPendingEvents().slice(0, 24);
+      if (!keys.length) break;
+      const {player, rankings} = await rankRequest("clicks", {token, events:keys.map(key => key.slice(RANK_PENDING.length))});
+      keys.forEach(key => localStorage.removeItem(key));
+      if (!readOpoongPreference(RANK_JOINED_KEY) || rankProfileBusy) break;
+      renderRankPlayer(player);
+      rankBoardRequest++;
+      $("#rankRefresh").disabled = false;
+      renderRankBoard(rankings);
     }
-    if (submitted && !rankProfileBusy) refreshRankBoard();
+  } catch (error) {
+    if (!readOpoongPreference(RANK_JOINED_KEY) || rankProfileBusy) return;
+    if (error.status === 404) {
+      clearRankParticipation();
+      rankStatus("랭킹 참여가 끝났어요. 다시 참여하면 같은 닉네임으로 시작해요.");
+    } else if (error.status === 429) {
+      rankStatus("누른 횟수를 순서대로 반영하고 있어요.");
+      retryAfter = 5000;
+    } else {
+      rankStatus("아직 반영되지 않은 기록이 있어요. 새로고침하면 다시 연결해요.");
+      if (navigator.onLine) retryAfter = 12000;
+    }
   } finally {
     rankQueueRunning = false;
+    if (retryAfter) scheduleRankFlush(retryAfter);
   }
 }
 
@@ -185,7 +244,12 @@ document.addEventListener("DOMContentLoaded", () => {
     if ($("#view-gohome").classList.contains("active")) loadGoHomeRanking();
   });
   window.addEventListener("storage", event => {
-    if (event.key !== RANK_JOINED_KEY || !$("#view-gohome").classList.contains("active")) return;
+    if (!$("#view-gohome").classList.contains("active")) return;
+    if (event.key?.startsWith(RANK_PENDING)) {
+      if (event.newValue) scheduleRankFlush(80);
+      return;
+    }
+    if (event.key !== RANK_JOINED_KEY) return;
     if (event.newValue) loadGoHomeRanking();
     else renderRankPlayer(null);
   });
