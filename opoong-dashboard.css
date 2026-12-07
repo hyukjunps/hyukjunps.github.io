@@ -295,6 +295,8 @@ body.home-view {
 .rankConsent { display: flex; gap: 7px; align-items: baseline; font-size: 12px; line-height: 1.55; }
 .rankConsent input { flex: none; }
 .rankSignupActions { display: flex; flex-wrap: wrap; gap: 5px; }
+.rankCard [hidden] { display: none !important; }
+#rankHistory { grid-template-columns: minmax(0, 1fr); margin-top: 8px; }
 .rankIdentity { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
 .rankIdentity :is(span, small) { display: block; color: var(--muted); font-size: 11px; }
 .rankIdentity strong { display: block; margin: 3px 0; color: var(--pri); font-size: 20px; }

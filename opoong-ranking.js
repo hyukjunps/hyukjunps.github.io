@@ -2,6 +2,8 @@ const RANK_API = "https://opoong-gohome-ranking.koreanpoongsanhighschool.chatgpt
 const RANK_TOKEN_KEY = "opoong_rank_token";
 const RANK_JOINED_KEY = "opoong_rank_joined";
 const RANK_PENDING = "opoong_rank_pending:";
+const RANK_HISTORY_PENDING_KEY = "opoong_rank_history_pending";
+const RANK_HISTORY_VERSION = 2;
 const rankNumber = new Intl.NumberFormat("ko-KR");
 let rankBoardRequest = 0;
 let rankQueueRunning = false;
@@ -41,6 +43,7 @@ function renderRankPlayer(player, reveal = false) {
   $("#rankSignup").hidden = Boolean(player);
   box.hidden = !player;
   if (!player) return;
+  if (player.historyIncluded) localStorage.removeItem(RANK_HISTORY_PENDING_KEY);
   $("#rankNickname").textContent = player.nickname;
   renderRankPending();
   if (reveal) {
@@ -84,7 +87,10 @@ async function loadGoHomeRanking() {
   try {
     const {player} = await rankRequest("me", {token: rankToken()});
     if (!readOpoongPreference(RANK_JOINED_KEY) || rankProfileBusy) return;
-    if (!rankPlayer || !player || player.count >= rankPlayer.count) renderRankPlayer(player);
+    if (!rankPlayer || !player || player.count > rankPlayer.count ||
+        (player.count === rankPlayer.count && (player.historyIncluded || !rankPlayer.historyIncluded))) {
+      renderRankPlayer(player);
+    }
     if (player) flushRankQueue();
     else clearRankParticipation();
   } catch {
@@ -99,6 +105,7 @@ function rankPendingEvents() {
 function clearRankParticipation() {
   clearTimeout(rankFlushTimer);
   localStorage.removeItem(RANK_JOINED_KEY);
+  localStorage.removeItem(RANK_HISTORY_PENDING_KEY);
   rankPendingEvents().forEach(key => localStorage.removeItem(key));
   renderRankPlayer(null);
   $("#rankConsent").checked = false;
@@ -119,6 +126,7 @@ async function joinGoHomeRanking() {
       new Promise(resolve => setTimeout(resolve, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 740))
     ]);
     const {player} = result;
+    if (!player.historyIncluded) localStorage.setItem(RANK_HISTORY_PENDING_KEY, "1");
     localStorage.setItem(RANK_JOINED_KEY, "1");
     renderRankPlayer(player, true);
     refreshRankBoard();
@@ -129,7 +137,15 @@ async function joinGoHomeRanking() {
     button.disabled = !$("#rankConsent").checked;
     button.textContent = "뽑고 참여하기";
     draw.classList.remove("drawing");
+    if (readOpoongPreference(RANK_HISTORY_PENDING_KEY)) scheduleRankFlush(0);
   }
+}
+
+function includeGoHomeHistory() {
+  if (!rankPlayer || rankPlayer.historyIncluded || rankProfileBusy) return;
+  localStorage.setItem(RANK_HISTORY_PENDING_KEY, "1");
+  renderRankPending();
+  scheduleRankFlush(0);
 }
 
 async function leaveGoHomeRanking() {
@@ -177,7 +193,10 @@ function renderRankPending() {
   if (!rankPlayer) return;
   const pending = rankPendingEvents().length;
   $("#rankMyCount").textContent = rankNumber.format(rankPlayer.count + pending) + "번 · 랭킹 기록";
-  $("#rankSyncLabel").textContent = pending ? `공개 순위에 반영 중 (${rankNumber.format(pending)}번)` : "";
+  const includingHistory = !rankPlayer.historyIncluded && readOpoongPreference(RANK_HISTORY_PENDING_KEY);
+  $("#rankHistory").hidden = Boolean(rankPlayer.historyIncluded || includingHistory);
+  $("#rankSyncLabel").textContent = includingHistory ? "이 기기의 누적 기록을 랭킹에 반영 중이에요."
+    : pending ? `공개 순위에 반영 중 (${rankNumber.format(pending)}번)` : "";
 }
 
 function scheduleRankFlush(delay) {
@@ -187,7 +206,7 @@ function scheduleRankFlush(delay) {
 }
 
 function queueGoHomeRankingClick() {
-  if (rankProfileBusy || !readOpoongPreference(RANK_JOINED_KEY)) return;
+  if (!readOpoongPreference(RANK_JOINED_KEY)) return;
   try {
     const firstPending = !rankPendingEvents().length;
     localStorage.setItem(RANK_PENDING + crypto.randomUUID(), "1");
@@ -198,23 +217,33 @@ function queueGoHomeRankingClick() {
   }
 }
 
+async function syncRankQueue() {
+  const token = rankToken();
+  while (!rankProfileBusy && readOpoongPreference(RANK_JOINED_KEY)) {
+    const keys = rankPendingEvents().slice(0, 24);
+    const includeHistory = !keys.length && readOpoongPreference(RANK_HISTORY_PENDING_KEY);
+    if (!keys.length && !includeHistory) break;
+    // Send queued clicks first so the device total and the ranked score overlap exactly once.
+    const {player, rankings} = includeHistory
+      ? await rankRequest("history", {token, version: RANK_HISTORY_VERSION, count: getGoHomeCount()})
+      : await rankRequest("clicks", {token, events:keys.map(key => key.slice(RANK_PENDING.length))});
+    keys.forEach(key => localStorage.removeItem(key));
+    if (!readOpoongPreference(RANK_JOINED_KEY) || rankProfileBusy) break;
+    renderRankPlayer(player);
+    rankBoardRequest++;
+    $("#rankRefresh").disabled = false;
+    renderRankBoard(rankings);
+  }
+}
+
 async function flushRankQueue() {
   if (rankQueueRunning || rankProfileBusy || !readOpoongPreference(RANK_JOINED_KEY)) return;
   rankQueueRunning = true;
   let retryAfter = 0;
   try {
-    const token = rankToken();
-    while (!rankProfileBusy && readOpoongPreference(RANK_JOINED_KEY)) {
-      const keys = rankPendingEvents().slice(0, 24);
-      if (!keys.length) break;
-      const {player, rankings} = await rankRequest("clicks", {token, events:keys.map(key => key.slice(RANK_PENDING.length))});
-      keys.forEach(key => localStorage.removeItem(key));
-      if (!readOpoongPreference(RANK_JOINED_KEY) || rankProfileBusy) break;
-      renderRankPlayer(player);
-      rankBoardRequest++;
-      $("#rankRefresh").disabled = false;
-      renderRankBoard(rankings);
-    }
+    // Coordinate tabs so a click made during a history request is sent after the import.
+    if (navigator.locks) await navigator.locks.request(RANK_PENDING, syncRankQueue);
+    else await syncRankQueue();
   } catch (error) {
     if (!readOpoongPreference(RANK_JOINED_KEY) || rankProfileBusy) return;
     if (error.status === 404) {
@@ -239,6 +268,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   $("#rankJoin").addEventListener("click", joinGoHomeRanking);
   $("#rankLeave").addEventListener("click", leaveGoHomeRanking);
+  $("#rankIncludeHistory").addEventListener("click", includeGoHomeHistory);
   $("#rankRefresh").addEventListener("click", loadGoHomeRanking);
   window.addEventListener("online", () => {
     if ($("#view-gohome").classList.contains("active")) loadGoHomeRanking();
@@ -247,6 +277,15 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!$("#view-gohome").classList.contains("active")) return;
     if (event.key?.startsWith(RANK_PENDING)) {
       if (event.newValue) scheduleRankFlush(80);
+      return;
+    }
+    if (event.key === RANK_HISTORY_PENDING_KEY) {
+      if (event.newValue) {
+        renderRankPending();
+        scheduleRankFlush(0);
+      } else if (readOpoongPreference(RANK_JOINED_KEY)) {
+        loadGoHomeRanking();
+      }
       return;
     }
     if (event.key !== RANK_JOINED_KEY) return;

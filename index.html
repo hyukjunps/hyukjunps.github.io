@@ -2557,9 +2557,9 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--pri)}
 }
 </style>
 <link rel="stylesheet" href="./opoong-v3.css">
-<link rel="stylesheet" href="./opoong-dashboard.css?v=20261207">
+<link rel="stylesheet" href="./opoong-dashboard.css?v=20261207-2">
 <script src="./opoong-v3.js?v=20261207" defer></script>
-<script src="./opoong-ranking.js?v=20261207" defer></script>
+<script src="./opoong-ranking.js?v=20261207-2" defer></script>
 </head>
 
 <body class="setup-pending home-view">
@@ -2922,7 +2922,7 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--pri)}
               <button class="goHomePressBtn" id="goHomePressBtn" type="button" onclick="addGoHomeCount(event)"><svg class="opIcon" aria-hidden="true"><use href="#op-icon-gohome"></use></svg><span>집가고 싶어요</span></button>
               <div class="goHomeEffects" id="goHomeEffects" aria-hidden="true"></div>
             </div>
-            <p class="goHomeLocalNote">랭킹에 참여하면 그 이후부터 누른 횟수가 순위에 반영돼요.</p>
+            <p class="goHomeLocalNote">랭킹에 참여하면 이 브라우저에서 예전에 누른 횟수까지 순위에 반영돼요.</p>
           </div>
           <div class="rankCard">
             <div class="rankHeader">
@@ -2934,7 +2934,7 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--pri)}
                 <div><svg class="opIcon"><use href="#op-icon-spark"></use></svg></div><span>?</span>
               </div>
               <div class="rankDrawCopy"><strong>동물 닉네임 뽑기</strong><p>꾸며주는 말, 동물, 번호를 무작위로 한 번 뽑아요. 결과는 변경할 수 없으며, 오풍의 공식 입장을 나타내지 않아요.</p></div>
-              <label class="rankConsent"><input id="rankConsent" type="checkbox"> 닉네임과 점수의 공개 범위를 확인했고, 개인정보 처리 및 이용약관에 동의해요.</label>
+              <label class="rankConsent"><input id="rankConsent" type="checkbox"> 이 브라우저의 누적 횟수와 닉네임 공개에 동의하고, 개인정보 처리방침과 이용약관을 확인했어요.</label>
               <div class="rankSignupActions">
                 <button id="rankJoin" class="smallbtn primary" type="button" disabled>뽑고 참여하기</button>
                 <button class="smallbtn ghost" type="button" onclick="document.getElementById('rankingTerms').showModal()">개인정보 처리방침 · 이용약관</button>
@@ -2943,6 +2943,12 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--pri)}
             <div id="rankIdentity" class="rankIdentity" hidden>
               <div><span>내 닉네임</span><strong id="rankNickname"></strong><small id="rankMyCount"></small><small id="rankSyncLabel"></small></div>
               <button id="rankLeave" class="smallbtn ghost" type="button">랭킹 기록 삭제</button>
+            </div>
+            <div id="rankHistory" class="rankSignup" hidden>
+              <div class="rankDrawCopy"><strong>예전에 누른 횟수도 포함할까요?</strong><p>이 브라우저의 기존 기록을 공개 랭킹에 합쳐요. 이미 반영된 횟수는 한 번만 세요.</p></div>
+              <div class="rankSignupActions">
+                <button id="rankIncludeHistory" class="smallbtn primary" type="button">동의하고 이전 기록 반영</button>
+              </div>
             </div>
             <p class="rankStatus" id="rankStatus" role="status"></p>
             <ol id="rankBoard" class="rankBoard" aria-label="상위 20명"></ol>
@@ -2958,7 +2964,7 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--pri)}
         </div>
         <h3>개인정보 처리방침</h3>
         <ul>
-          <li><b>처리 목적과 항목</b> 랭킹을 운영하기 위해 자동 생성한 닉네임, 참여 후 누른 횟수, 참여·기록 시각, 동의 버전과 브라우저 참여 키의 해시값을 저장해요. 중복 집계를 막기 위해 클릭 식별값을 사용해요.</li>
+          <li><b>처리 목적과 항목</b> 랭킹을 운영하기 위해 자동 생성한 닉네임, 이 브라우저에 저장된 누적 횟수, 참여·기록 시각, 동의 버전과 브라우저 참여 키의 해시값을 저장해요. 중복 집계를 막기 위해 클릭 식별값을 사용해요.</li>
           <li><b>공개 범위</b> 누구나 랭킹에서 상위 20명의 닉네임, 횟수, 순위를 볼 수 있어요. 오풍 맞춤 설정에 입력한 이름과 학년은 랭킹 서버로 보내지 않아요.</li>
           <li><b>보관·삭제</b> 서버 저장에는 ChatGPT Sites의 데이터베이스를 이용해요. ‘랭킹 기록 삭제’를 누르면 서버의 내 랭킹과 클릭 기록이 삭제돼요. 180일간 참여 기록이 없으면 순위에서 제외되며, 다음 참여 요청 때 서버가 지난 기록을 정리해요. 브라우저에는 같은 닉네임을 유지하기 위한 참여 키가 남아요. 이 키는 브라우저의 사이트 데이터 설정에서 지울 수 있어요.</li>
           <li><b>참여 선택</b> 동의하지 않아도 순위 열람과 기기 카운터를 이용할 수 있어요. 내 기록은 참여한 브라우저에서 확인하고 삭제할 수 있어요. 문의는 상단 ‘오류 신고’를 이용해 주세요.</li>
@@ -2966,8 +2972,8 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--pri)}
         <h3>랭킹 이용약관</h3>
         <ul>
           <li>닉네임은 오풍이 무작위로 조합한 결과이며, 이용자에 대한 평가나 오풍의 공식 입장을 나타내지 않아요. 처음 뽑은 닉네임을 변경하거나 다시 뽑는 기능은 제공하지 않아요.</li>
-          <li>가입 이후 정상 반영된 횟수 기준으로 상위 20명을 표시해요. 동점이면 그 횟수에 먼저 도달한 기록이 앞에 표시돼요. 랭킹 기록 삭제 뒤에는 기록이 0부터 시작해요.</li>
-          <li>‘뽑고 참여하기’를 누르면 개인정보 처리 및 이 이용약관에 동의하고 닉네임과 횟수를 랭킹에 공개하는 데 동의한 것으로 처리해요.</li>
+          <li>공개에 동의한 브라우저의 누적 횟수 기준으로 상위 20명을 표시해요. 동점이면 그 횟수가 랭킹에 먼저 기록된 사람이 앞에 표시돼요. 기록 삭제 후 다시 참여하면 이 브라우저에 남은 횟수도 반영돼요.</li>
+          <li>‘뽑고 참여하기’를 누르면 개인정보 처리 및 이용약관에 동의하고 닉네임과 누적 횟수를 랭킹에 공개해요. 이미 참여 중이라면 ‘동의하고 이전 기록 반영’을 눌러 이전 횟수도 공개할 수 있어요.</li>
         </ul>
         <form method="dialog"><button class="btn primary v3ReleaseDone">확인</button></form>
       </dialog>
