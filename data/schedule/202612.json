@@ -3,8 +3,8 @@
   "source": "풍산고등학교 공식 홈페이지",
   "sourceUrl": "https://school.gyo6.net/poongsanhs/schl/sv/schdulView/schdulCalendarView.do",
   "ym": "202612",
-  "count": 24,
-  "updatedAt": "2026-12-07T08:05:02Z",
+  "count": 25,
+  "updatedAt": "2026-12-08T18:21:07Z",
   "byDate": {
     "2026-12-07": [
       {
@@ -85,6 +85,11 @@
       }
     ],
     "2026-12-16": [
+      {
+        "title": "IB World School 인증 선포식",
+        "seq": "1870897",
+        "type": ""
+      },
       {
         "title": "수업량 적정화(유연화)주간",
         "seq": "1818871",
